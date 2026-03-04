@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>System Breach</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: black;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Impact, sans-serif;
+}
+
+h1 {
+  color: red;
+  font-size: 70px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  animation: glitch 0.3s infinite alternate;
+}
+
+@keyframes glitch {
+  0% { text-shadow: 5px 0 red; }
+  100% { text-shadow: -5px 0 white; }
+}
+
+.emoji {
+  position: absolute;
+  font-size: 40px;
+  animation: fly 6s linear infinite;
+}
+
+@keyframes fly {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>damn you are hacked</h1>
+
+<script>
+function createEmoji() {
+  const emoji = document.createElement("div");
+  emoji.classList.add("emoji");
+  emoji.innerHTML = "🖕";
+  emoji.style.left = Math.random() * 100 + "vw";
+  emoji.style.fontSize = Math.random() * 30 + 30 + "px";
+  emoji.style.animationDuration = Math.random() * 3 + 3 + "s";
+  document.body.appendChild(emoji);
+
+  setTimeout(() => {
+    emoji.remove();
+  }, 6000);
+}
+
+setInterval(createEmoji, 200);
+</script>
+
+</body>
+</html>
